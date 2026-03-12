@@ -94,6 +94,11 @@ function gameLoop() {
 function startGame() {
     if (gameRunning && !gamePaused) return;
     
+    // 先清除现有的gameInterval
+    if (gameInterval) {
+        clearInterval(gameInterval);
+    }
+    
     if (!gameRunning) {
         resetGame();
     }
@@ -123,7 +128,7 @@ function pauseGame() {
 
 // 重置游戏
 function resetGame() {
-    // 只有当gameInterval存在时才清除
+    // 总是清除gameInterval，无论gameRunning的状态
     if (gameInterval) {
         clearInterval(gameInterval);
     }
