@@ -89,9 +89,30 @@ button:disabled {
     color: #666;
 }
 
+.touch-controls {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #e8f5e9;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.touch-hint {
+    font-size: 14px;
+    color: #2e7d32;
+}
+
+.touch-hint p {
+    margin: 5px 0;
+}
+
 @media (max-width: 480px) {
     #gameCanvas {
         width: 300px;
         height: 300px;
+    }
+    
+    .touch-controls {
+        font-size: 12px;
     }
 }

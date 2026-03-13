@@ -167,7 +167,75 @@ function gameOver() {
     ctx.fillText(`最终得分: ${score}`, canvas.width / 2, canvas.height / 2 + 20);
 }
 
-// 键盘控制
+// 触摸控制变量
+let touchStartX = 0;
+let touchStartY = 0;
+let touchEndX = 0;
+let touchEndY = 0;
+const minSwipeDistance = 30; // 最小滑动距离
+
+// 触摸事件监听器
+canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+}, { passive: false });
+
+canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    touchEndX = e.touches[0].clientX;
+    touchEndY = e.touches[0].clientY;
+}, { passive: false });
+
+canvas.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    handleSwipe();
+}, { passive: false });
+
+// 处理滑动方向
+function handleSwipe() {
+    if (!gameRunning || gamePaused) return;
+    
+    const deltaX = touchEndX - touchStartX;
+    const deltaY = touchEndY - touchStartY;
+    const absDeltaX = Math.abs(deltaX);
+    const absDeltaY = Math.abs(deltaY);
+    
+    // 确定主要滑动方向
+    if (absDeltaX > absDeltaY) {
+        // 水平滑动
+        if (absDeltaX > minSwipeDistance) {
+            if (deltaX > 0) {
+                // 向右滑动
+                if (velocity.x === 0) {
+                    velocity = {x: 1, y: 0};
+                }
+            } else {
+                // 向左滑动
+                if (velocity.x === 0) {
+                    velocity = {x: -1, y: 0};
+                }
+            }
+        }
+    } else {
+        // 垂直滑动
+        if (absDeltaY > minSwipeDistance) {
+            if (deltaY > 0) {
+                // 向下滑动
+                if (velocity.y === 0) {
+                    velocity = {x: 0, y: 1};
+                }
+            } else {
+                // 向上滑动
+                if (velocity.y === 0) {
+                    velocity = {x: 0, y: -1};
+                }
+            }
+        }
+    }
+}
+
+// 键盘控制（保留以支持桌面端）
 document.addEventListener('keydown', (e) => {
     if (!gameRunning || gamePaused) return;
     
